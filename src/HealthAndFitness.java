@@ -29,8 +29,7 @@ public class HealthAndFitness {
                     CalorieCalculator.run(keyboard);
                     break;
                 case DIET_PLANNER:
-                    // TODO: link diet planner here later
-                    System.out.println("Diet planner coming soon.");
+                    DietPlanner.run(keyboard);
                     break;
                 case EXERCISE_RECOMMENDATION:
                     // TODO: link exercise recommendation here later
