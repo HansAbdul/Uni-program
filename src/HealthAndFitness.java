@@ -2,12 +2,12 @@ import java.util.Scanner;
 
 /**
  * Main menu for my Health and Fitness app.
- * The user picks a feature by typing a number and I keep showing
+ * The user picks a feature by typig a number and I keep showing
  * the menu until they choose to exit.
  */
 public class HealthAndFitness {
 
-    // I made the option numbers constants so the switch is easier to read than just 1, 2, 3
+    // I made the opton numbers constants so the switch is easier to read than just 1, 2, 3
     private static final int CALORIE_CALCULATOR = 1;
     private static final int DIET_PLANNER = 2;
     private static final int EXERCISE_RECOMMENDATION = 3;
@@ -26,8 +26,7 @@ public class HealthAndFitness {
 
             switch (choice) {
                 case CALORIE_CALCULATOR:
-                    // TODO: I'll link this to my calorie calculator once I've written it
-                    System.out.println("Calorie calculator coming soon.");
+                    CalorieCalculator.run(keyboard);
                     break;
                 case DIET_PLANNER:
                     // TODO: link diet planner here later
@@ -56,7 +55,7 @@ public class HealthAndFitness {
         System.out.println("=============================");
     }
 
-    /** Prints the options so the user knows what they can pick. */
+    /** Prints the options so the uswr knows what they can pick. */
     private static void printMenu() {
         System.out.println();
         System.out.println("What would you like to do?");
