@@ -32,8 +32,7 @@ public class HealthAndFitness {
                     DietPlanner.run(keyboard);
                     break;
                 case EXERCISE_RECOMMENDATION:
-                    // TODO: link exercise recommendation here later
-                    System.out.println("Exercise recommendation coming soon.");
+                    ExerciseRecommender.run(keyboard);
                     break;
                 case EXIT:
                     System.out.println("Thanks for using the app. Goodbye!");
