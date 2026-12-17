@@ -1,3 +1,7 @@
+package features;
+
+import util.InputHelper;
+
 import java.util.Scanner;
 
 /**
@@ -27,17 +31,17 @@ public class CalorieCalculator {
         System.out.println();
         System.out.println("---- CALORIE CALCULATOR ----");
 
-        int age = readInt(keyboard, "Age in years (15-100): ", 15, 100);
+        int age = InputHelper.readInt(keyboard, "Age in years (15-100): ", 15, 100);
         boolean male = readIsMale(keyboard);
-        double weight = readDouble(keyboard, "Weight in kg (30-300): ", 30, 300);
-        double height = readDouble(keyboard, "Height in cm (100-250): ", 100, 250);
+        double weight = InputHelper.readDouble(keyboard, "Weight in kg (30-300): ", 30, 300);
+        double height = InputHelper.readDouble(keyboard, "Height in cm (100-250): ", 100, 250);
 
         // loop over the array so the list always matches the activity levels
         System.out.println("How active are you?");
         for (int i = 0; i < ACTIVITY_NAMES.length; i++) {
             System.out.println((i + 1) + ". " + ACTIVITY_NAMES[i]);
         }
-        int activity = readInt(keyboard, "Enter your choice (1-" + ACTIVITY_NAMES.length + "): ",
+        int activity = InputHelper.readInt(keyboard, "Enter your choice (1-" + ACTIVITY_NAMES.length + "): ",
                 1, ACTIVITY_NAMES.length);
 
         double bmr = calculateBmr(age, male, weight, height);
@@ -82,42 +86,6 @@ public class CalorieCalculator {
     /** BMR multiplied by the activity factor gives the calories to stay the same weight. */
     public static double calculateMaintenance(double bmr, int activityIndex) {
         return bmr * ACTIVITY_FACTORS[activityIndex];
-    }
-
-    /** Asks for a whole number between min and max and repeats until it is valid. */
-    private static int readInt(Scanner keyboard, String prompt, int min, int max) {
-        while (true) {
-            System.out.print(prompt);
-            String input = keyboard.nextLine().trim();
-            try {
-                int value = Integer.parseInt(input);
-                if (value >= min && value <= max) {
-                    return value;
-                }
-                System.out.println("Please enter a number from " + min + " to " + max + ".");
-            } catch (NumberFormatException e) {
-                // letters or an empty line end up here
-                System.out.println("That isn't a whole number, try again.");
-            }
-        }
-    }
-
-    /** Same as readInt but for decimals like 70.5kg. */
-    private static double readDouble(Scanner keyboard, String prompt, double min, double max) {
-        while (true) {
-            System.out.print(prompt);
-            String input = keyboard.nextLine().trim();
-            try {
-                double value = Double.parseDouble(input);
-                // this range check also stops NaN, which parseDouble allows
-                if (value >= min && value <= max) {
-                    return value;
-                }
-                System.out.println("Please enter a number from " + min + " to " + max + ".");
-            } catch (NumberFormatException e) {
-                System.out.println("That isn't a number, try again.");
-            }
-        }
     }
 
     /** Asks for m or f and returns true if the user is male. */

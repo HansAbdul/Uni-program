@@ -1,3 +1,7 @@
+package features;
+
+import util.InputHelper;
+
 import java.util.Scanner;
 
 /**
@@ -54,10 +58,10 @@ public class ExerciseRecommender {
         // minus 1 each time because the user sees 1-3 but the arrays start at 0
         int goal = chooseFromList(keyboard, "What is your main goal?", GOALS) - 1;
         int level = chooseFromList(keyboard, "What is your experience level?", LEVELS) - 1;
-        int days = readInt(keyboard, "Days per week you can train (" + MIN_DAYS + "-"
+        int days = InputHelper.readInt(keyboard, "Days per week you can train (" + MIN_DAYS + "-"
                 + MAX_DAYS + "): ", MIN_DAYS, MAX_DAYS);
-        int minutes = readInt(keyboard, "Minutes per session (20-120): ", 20, 120);
-        double weight = readDouble(keyboard, "Weight in kg (30-300): ", 30, 300);
+        int minutes = InputHelper.readInt(keyboard, "Minutes per session (20-120): ", 20, 120);
+        double weight = InputHelper.readDouble(keyboard, "Weight in kg (30-300): ", 30, 300);
 
         System.out.println();
         System.out.println("Your plan: " + GOALS[goal] + " (" + LEVELS[level] + ")");
@@ -113,43 +117,7 @@ public class ExerciseRecommender {
         for (int i = 0; i < options.length; i++) {
             System.out.println((i + 1) + ". " + options[i]);
         }
-        return readInt(keyboard, "Enter your choice (1-" + options.length + "): ",
+        return InputHelper.readInt(keyboard, "Enter your choice (1-" + options.length + "): ",
                 1, options.length);
-    }
-
-    /** Asks for a whole number between min and max and repeats until it is valid. */
-    private static int readInt(Scanner keyboard, String prompt, int min, int max) {
-        while (true) {
-            System.out.print(prompt);
-            String input = keyboard.nextLine().trim();
-            try {
-                int value = Integer.parseInt(input);
-                if (value >= min && value <= max) {
-                    return value;
-                }
-                System.out.println("Please enter a number from " + min + " to " + max + ".");
-            } catch (NumberFormatException e) {
-                // letters or an empty line end up here
-                System.out.println("That isn't a whole number, try again.");
-            }
-        }
-    }
-
-    /** Same as readInt but for decimals like 70.5kg. */
-    private static double readDouble(Scanner keyboard, String prompt, double min, double max) {
-        while (true) {
-            System.out.print(prompt);
-            String input = keyboard.nextLine().trim();
-            try {
-                double value = Double.parseDouble(input);
-                // this range check also stops NaN, which parseDouble allows
-                if (value >= min && value <= max) {
-                    return value;
-                }
-                System.out.println("Please enter a number from " + min + " to " + max + ".");
-            } catch (NumberFormatException e) {
-                System.out.println("That isn't a number, try again.");
-            }
-        }
     }
 }

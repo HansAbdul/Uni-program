@@ -1,3 +1,7 @@
+package features;
+
+import util.InputHelper;
+
 import java.util.Random;
 import java.util.Scanner;
 
@@ -71,7 +75,7 @@ public class DietPlanner {
         System.out.println();
         System.out.println("---- DIET PLANNER ----");
 
-        int calories = readInt(keyboard, "Daily calorie target (" + MIN_CALORIES + "-"
+        int calories = InputHelper.readInt(keyboard, "Daily calorie target (" + MIN_CALORIES + "-"
                 + MAX_CALORIES + "): ", MIN_CALORIES, MAX_CALORIES);
 
         // loop over the array so the list always matches the diet types
@@ -79,7 +83,7 @@ public class DietPlanner {
         for (int i = 0; i < DIET_TYPES.length; i++) {
             System.out.println((i + 1) + ". " + DIET_TYPES[i]);
         }
-        int diet = readInt(keyboard, "Enter your choice (1-" + DIET_TYPES.length + "): ",
+        int diet = InputHelper.readInt(keyboard, "Enter your choice (1-" + DIET_TYPES.length + "): ",
                 1, DIET_TYPES.length);
 
         // minus 1 because the user sees 1-3 but the array starts at 0
@@ -93,7 +97,7 @@ public class DietPlanner {
         boolean another = true;
         while (another) {
             printMealPlan(calories, dietIndex, random);
-            another = readYesNo(keyboard, "Would you like a different plan? (y/n): ");
+            another = InputHelper.readYesNo(keyboard, "Would you like a different plan? (y/n): ");
         }
     }
 
@@ -142,37 +146,5 @@ public class DietPlanner {
         }
 
         System.out.println("Total: about " + total + " calories (target " + dailyCalories + ")");
-    }
-
-    /** Asks a yes or no question and returns true for y. */
-    private static boolean readYesNo(Scanner keyboard, String prompt) {
-        while (true) {
-            System.out.print(prompt);
-            String input = keyboard.nextLine().trim().toLowerCase();
-            if (input.equals("y")) {
-                return true;
-            } else if (input.equals("n")) {
-                return false;
-            }
-            System.out.println("Please type y or n.");
-        }
-    }
-
-    /** Asks for a whole number between min and max and repeats until it is valid. */
-    private static int readInt(Scanner keyboard, String prompt, int min, int max) {
-        while (true) {
-            System.out.print(prompt);
-            String input = keyboard.nextLine().trim();
-            try {
-                int value = Integer.parseInt(input);
-                if (value >= min && value <= max) {
-                    return value;
-                }
-                System.out.println("Please enter a number from " + min + " to " + max + ".");
-            } catch (NumberFormatException e) {
-                // letters or an empty line end up here
-                System.out.println("That isn't a whole number, try again.");
-            }
-        }
     }
 }

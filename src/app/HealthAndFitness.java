@@ -1,3 +1,10 @@
+package app;
+
+import features.CalorieCalculator;
+import features.DietPlanner;
+import features.ExerciseRecommender;
+import util.InputHelper;
+
 import java.util.Scanner;
 
 /**
@@ -22,7 +29,8 @@ public class HealthAndFitness {
         // keep looping until they pick exit
         while (choice != EXIT) {
             printMenu();
-            choice = readChoice(keyboard);
+            choice = InputHelper.readInt(keyboard, "Enter your choice (1-4): ",
+                    CALORIE_CALCULATOR, EXIT);
 
             switch (choice) {
                 case CALORIE_CALCULATOR:
@@ -38,7 +46,7 @@ public class HealthAndFitness {
                     System.out.println("Thanks for using the app. Goodbye!");
                     break;
                 default:
-                    // readChoice only gives back 1-4 so this shouldn't ever run, but I left it in just in case
+                    // InputHelper only gives back 1-4 so this shouldn't ever run, but I left it in just in case
                     System.out.println("Something went wrong, please try again.");
             }
         }
@@ -61,34 +69,5 @@ public class HealthAndFitness {
         System.out.println("2. Diet planner");
         System.out.println("3. Exercise recommendation");
         System.out.println("4. Exit");
-    }
-
-    /**
-     * Asks for a menu number and keeps asking until they enter
-     * a whole number between 1 and 4.
-     * I read the whole line as a String first because nextInt()
-     * crashes the program if someone types letters.
-     */
-    private static int readChoice(Scanner keyboard) {
-        int choice = 0;
-        boolean valid = false;
-
-        while (!valid) {
-            System.out.print("Enter your choice (1-4): ");
-            String input = keyboard.nextLine().trim();
-
-            try {
-                choice = Integer.parseInt(input);
-                if (choice >= CALORIE_CALCULATOR && choice <= EXIT) {
-                    valid = true;
-                } else {
-                    System.out.println("Please pick a number from 1 to 4.");
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("That isn't a number, try again.");
-            }
-        }
-
-        return choice;
     }
 }
